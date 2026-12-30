@@ -6,12 +6,12 @@ Status: Experimental / Pre-Alpha. Built on Blood (v0.0.26+), which is currently 
 
 ## Core Features
 
-• Single-Binary Deployment: Compiles into one self-contained executable with embedded migrations and static frontend assets.
-• Channels & Direct Messaging: Public channels, private team rooms, threaded replies, and 1:1 direct messages.
-• Real-Time Delivery: Low-latency message broadcasting via Server-Sent Events (SSE) / WebSockets with presence and typing indicators.
-• Effect-Enforced Architecture: Pure message routing and permission checks isolated from database (sql.sqlite / pg), clock, and network I/O via Blood's needs { ... } capability system.
-• Zero-Port Loopback Tests: Full integration test suite covering message delivery, channel ACLs, and history pagination using provide { ... } and sql.sqlite.Memory.
-• AI-Agent Friendly: Co-located module contracts (@derive(http.Api), @derive(sql.Row)), deterministic CLI scaffolding, and machine-readable diagnostics (AGENTS.md).
+* Single-Binary Deployment: Compiles into one self-contained executable with embedded migrations and static frontend assets.
+* Channels & Direct Messaging: Public channels, private team rooms, threaded replies, and 1:1 direct messages.
+* Real-Time Delivery: Low-latency message broadcasting via Server-Sent Events (SSE) / WebSockets with presence and typing indicators.
+* Effect-Enforced Architecture: Pure message routing and permission checks isolated from database (sql.sqlite / pg), clock, and network I/O via Blood's needs { ... } capability system.
+* Zero-Port Loopback Tests: Full integration test suite covering message delivery, channel ACLs, and history pagination using provide { ... } and sql.sqlite.Memory.
+* AI-Agent Friendly: Co-located module contracts (@derive(http.Api), @derive(sql.Row)), deterministic CLI scaffolding, and machine-readable diagnostics (AGENTS.md).
 
 ## Architecture & Tech Stack
 
