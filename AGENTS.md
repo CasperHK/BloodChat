@@ -42,7 +42,7 @@ blood test
 
 ## 5. Code Style & Naming
 
-• Files & Directories: snake_case (e.g., message_service.blood).
-• Types & Effects: PascalCase (e.g., ChannelMember, MessageBroker).
-• Functions & Variables: snake_case (e.g., post_message, verify_acl).
-• Error Envelopes: Return structured, typed error variants mapped to consistent HTTP status codes rather than raw strings.
+* Files & Directories: snake_case (e.g., message_service.blood).
+* Types & Effects: PascalCase (e.g., ChannelMember, MessageBroker).
+* Functions & Variables: snake_case (e.g., post_message, verify_acl).
+* Error Envelopes: Return structured, typed error variants mapped to consistent HTTP status codes rather than raw strings.
