@@ -48,7 +48,7 @@ export PATH="$HOME/.blood/bin:$PATH"
 請謹慎使用程式碼。
 • Reverse Proxy (Caddy or Nginx) for TLS termination in internal deployments.
 
-Local Development
+## Local Development
 
 bash
 # 1. Clone the repository
@@ -65,7 +65,7 @@ blood test
 blood run src/main.blood
 請謹慎使用程式碼。
 
-Configuration
+## Configuration
 
 All configuration is parsed into typed structs at startup (src/config/) with no hidden global lookups:
 
@@ -90,7 +90,7 @@ Because Blood's standard library crypto and TLS implementations are currently un
 2. Terminate TLS at the edge. Use Caddy, Nginx, or Traefik to handle HTTPS certificates.
 3. Delegate Authentication. Use an external identity provider (e.g., Authentik, Keycloak, or Authelia) with forward-auth headers (X-Forwarded-User, X-Forwarded-Email) rather than storing local passwords in BloodChat.
 
-Roadmap
+## Roadmap
 
 • [ ] Core Messaging: Channels, DMs, threaded replies, and Markdown rendering.
 • [ ] Real-Time Stream: SSE / WebSocket event multiplexers with automatic client reconnection.
@@ -98,6 +98,6 @@ Roadmap
 • [ ] Full-Text Search: SQLite FTS5 / PostgreSQL tsvector message indexing.
 • [ ] Webhooks & Bots: Outbound slash commands and inbound JSON webhooks for internal CI/CD alerts.
 
-License
+#3 License
 
 MIT License. See LICENSE for details.
