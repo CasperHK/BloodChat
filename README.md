@@ -1,10 +1,10 @@
-BloodChat
+# BloodChat
 
 An open-source, self-hosted internal web chat application for teams and organizations, built with Blood (anomalyco/blood) and the BloodRail framework architecture.
 Designed as a fast, single-binary monolith with explicit effect boundaries, zero-port loopback testing, and strict AI-agent guardrails—giving organizations full data sovereignty without heavyweight runtime dependencies.
 Status: Experimental / Pre-Alpha. Built on Blood (v0.0.26+), which is currently pre-1.0 with unaudited crypto/TLS and evolving compiler checks. Deploy strictly on isolated internal networks behind a hardened reverse proxy and external SSO/OIDC provider.
 
-Core Features
+## Core Features
 
 • Single-Binary Deployment: Compiles into one self-contained executable with embedded migrations and static frontend assets.
 • Channels & Direct Messaging: Public channels, private team rooms, threaded replies, and 1:1 direct messages.
@@ -13,7 +13,7 @@ Core Features
 • Zero-Port Loopback Tests: Full integration test suite covering message delivery, channel ACLs, and history pagination using provide { ... } and sql.sqlite.Memory.
 • AI-Agent Friendly: Co-located module contracts (@derive(http.Api), @derive(sql.Row)), deterministic CLI scaffolding, and machine-readable diagnostics (AGENTS.md).
 
-Architecture & Tech Stack
+## Architecture & Tech Stack
 
 
 Layer	Technology	Role
