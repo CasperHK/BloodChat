@@ -40,7 +40,7 @@ blood test
 
 3. Test Isolation Rule: Every new endpoint or permission rule must include a loopback test in test.blood using in-memory database fixtures and injected provide { ... } handlers. Never bind real TCP ports during automated tests.
 
-5. Code Style & Naming
+## 5. Code Style & Naming
 
 • Files & Directories: snake_case (e.g., message_service.blood).
 • Types & Effects: PascalCase (e.g., ChannelMember, MessageBroker).
