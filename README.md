@@ -55,28 +55,36 @@ Edge / Security
 
 ## Prerequisites
 
-• Blood Toolchain (v0.0.26+):bash
-curl -fsSL https://blood-lang.org/install.sh | sh
-export PATH="$HOME/.blood/bin:$PATH"
-請謹慎使用程式碼。
-• Reverse Proxy (Caddy or Nginx) for TLS termination in internal deployments.
+* Blood Toolchain (v0.0.26+):bash
+	```
+	curl -fsSL https://blood-lang.org/install.sh | sh
+	export PATH="$HOME/.blood/bin:$PATH"
+	```
+* Reverse Proxy (Caddy or Nginx) for TLS termination in internal deployments.
 
 ## Local Development
 
 bash
 # 1. Clone the repository
+```
 git clone https://github.com/CasperHK/BloodChat.git
 cd BloodChat
+```
 
 # 2. Verify compiler & type/effect contracts
+```
 blood check
+```
 
 # 3. Run zero-port loopback tests (in-memory SQLite + mock clocks)
+```
 blood test
+```
 
 # 4. Start the local server (defaults to SQLite on 127.0.0.1:8080)
+```
 blood run src/main.blood
-請謹慎使用程式碼。
+```
 
 ## Configuration
 
