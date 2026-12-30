@@ -30,17 +30,30 @@ Frontend UI
 Edge / Security
 	Reverse Proxy (Caddy / Nginx) + OIDC	TLS termination and enterprise SSO authentication
 
-Architecture & Tech Stack匯出到試算表
+## Architecture & Tech Stack
 
-Project Layout
+## Project Layout
+```
+.
+├── AGENTS.md                  # Architectural rules & agent feedback loop contracts
+├── package.blood              # Blood manifest (http, sql, sql.sqlite, pg, std.Json)
+├── src/
+│   ├── main.blood             # Entrypoint, middleware wiring, router registration
+│   ├── config/                # Typed environment & deployment configuration
+│   ├── migrations/            # Ordered SQL schema migrations (users, channels, messages)
+│   └── modules/
+│       ├── auth/              # OIDC header verification & session context
+│       ├── channels/          # Channel creation, membership, & ACL enforcement
+│       ├── messages/          # Message persistence, threads, & cursor pagination
+│       └── realtime/          # SSE/WebSocket stream handlers & pub/sub broker
+├── web/                       # Reactive frontend client (Solid.js)
+└── tools/                     # CLI utilities & seed scripts
+```
 
-顯示安全碼
-下載 SVG 格式的圖表
-
-Quick Start
+## Quick Start
 
 
-Prerequisites
+## Prerequisites
 
 • Blood Toolchain (v0.0.26+):bash
 curl -fsSL https://blood-lang.org/install.sh | sh
@@ -83,7 +96,7 @@ CHAT_TRUSTED_USER_HEADER
 
 Configuration匯出到試算表
 
-Security & Deployment Guidelines
+## Security & Deployment Guidelines
 
 Because Blood's standard library crypto and TLS implementations are currently unaudited:
 1. Never expose BloodChat directly to the public internet. Bind strictly to localhost (127.0.0.1) or a private VLAN interface.
