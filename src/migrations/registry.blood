@@ -1,0 +1,9 @@
+namespace bloodchat.migrations
+
+pub fn all() -> Vec<sql.Migration> {
+    []
+}
+
+pub fn run() -> u64 needs { sql.Db } fails { sql.Error } {
+    sql.migrate(all())?
+}

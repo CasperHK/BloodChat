@@ -1,0 +1,5 @@
+namespace bloodchat.health
+
+pub fn status() -> Status {
+    Status { status: "ok" }
+}

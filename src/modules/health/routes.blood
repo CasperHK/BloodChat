@@ -1,0 +1,13 @@
+namespace bloodchat.health
+
+@derive(http.Api)
+pub service Health {
+    @http.get(path: "/", public: true)
+    fn status() -> Status
+}
+
+pub layer Health.Live: Health {
+    fn status() -> Status {
+        bloodchat.health.status()
+    }
+}
