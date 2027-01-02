@@ -5,34 +5,59 @@ pub service App {
     @http.get(path: "/", public: true)
     fn welcome() -> http.Response
 
+    @http.get(path: "/login", public: true)
+    fn login() -> http.Response
+
     @http.mount(path: "/health")
     fn health(mut req: http.At<health.Health.Http.Routes>) -> http.Response
+
+    @http.mount(path: "/messages")
+    fn messages(mut req: http.At<messages.Messages.Http.Routes>) -> http.Response
 }
 
-pub layer App.Live: App needs { health.Health } {
+pub layer App.Live: App needs { health.Health, messages.Messages } {
     fn welcome() -> http.Response {
         http.Response.text(200, welcome_page()).with_content_type("text/html; charset=utf-8")
+    }
+
+    fn login() -> http.Response {
+        http.Response.text(200, login_page()).with_content_type("text/html; charset=utf-8")
     }
 
     fn health(mut req: http.At<health.Health.Http.Routes>) -> http.Response {
         health.Health.Http.handle(mut req)
     }
+
+    fn messages(mut req: http.At<messages.Messages.Http.Routes>) -> http.Response {
+        messages.Messages.Http.handle(mut req)
+    }
 }
 
 test "root route welcomes visitors" {
-    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, health.Health.Live, App.Live, App.Http.App } {
+    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, health.Health.Live, messages.Messages.Live, App.Live, App.Http.App } {
         let response = http.call(.Get, "/")
         assert response.status == 200u16
         assert response.content_type == "text/html; charset=utf-8"
         let body = std.text.from_utf8_slice(response.body.as_bytes())?
         assert body.contains("BloodChat")
-        assert body.contains("href=\"/health\"")
+        assert body.contains("href=\"/login\"")
+    }
+}
+
+test "login route renders the sign-in page" {
+    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, health.Health.Live, messages.Messages.Live, App.Live, App.Http.App } {
+        let response = http.call(.Get, "/login")
+        assert response.status == 200u16
+        assert response.content_type == "text/html; charset=utf-8"
+        let body = std.text.from_utf8_slice(response.body.as_bytes())?
+        assert body.contains("Sign in to BloodChat")
+        assert body.contains("Continue with SSO")
     }
 }
 
 pub fn serve() needs { sql.Db, std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Stdio } fails { sql.Error, std.sys.IoError, http.RouteConflict } {
     let _ = migrations.run()?
-    provide { health.Health.Live, App.Live, App.Http.App } {
+    provide { health.Health.Live, messages.Messages.Live, App.Live, App.Http.App } {
         std.sys.Stdio.eprintln("Starting BloodChat on http://127.0.0.1:8080")
         http.serve(8080)?
     }

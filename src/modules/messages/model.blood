@@ -1,0 +1,9 @@
+namespace bloodchat.messages
+
+@derive(sql.Row, std.Json, Eq, Show)
+pub struct Message {
+    pub id: i64,
+    pub channel: str,
+    pub sender: str,
+    pub body: str,
+}

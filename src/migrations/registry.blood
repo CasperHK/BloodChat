@@ -1,7 +1,13 @@
 namespace bloodchat.migrations
 
 pub fn all() -> Vec<sql.Migration> {
-    []
+    [
+        sql.Migration {
+            version: 1,
+            name: "create_messages",
+            up: "CREATE TABLE messages (id BIGINT NOT NULL PRIMARY KEY, channel TEXT NOT NULL, sender TEXT NOT NULL, body TEXT NOT NULL)",
+        },
+    ]
 }
 
 pub fn run() -> u64 needs { sql.Db } fails { sql.Error } {

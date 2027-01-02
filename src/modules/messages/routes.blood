@@ -1,0 +1,21 @@
+namespace bloodchat.messages
+
+@derive(http.Api)
+pub service Messages {
+    @http.get(path: "/", public: true)
+    fn list() -> Vec<Message> fails { Error }
+
+    @http.post(path: "/", public: true, status: 201)
+    @http.body(message)
+    fn create(message: Message) -> Message fails { Error }
+}
+
+pub layer Messages.Live: Messages needs { sql.Db } {
+    fn list() -> Vec<Message> fails { Error } {
+        bloodchat.messages.list()?
+    }
+
+    fn create(message: Message) -> Message fails { Error } {
+        bloodchat.messages.create(message)?
+    }
+}

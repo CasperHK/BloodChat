@@ -1,0 +1,41 @@
+namespace bloodchat.messages
+
+@derive(Copy, Eq, Show)
+pub enum Error {
+    InvalidMessage,
+    Database { cause: sql.Error },
+}
+
+impl http.Status for Error {
+    fn status(error: Self) -> u16 {
+        match error {
+            .InvalidMessage => 400,
+            .Database { cause: sql.Error.UniqueViolation } => 409,
+            .Database { .. } => 500,
+        }
+    }
+}
+
+pub fn create(message: Message) -> Message needs { sql.Db } fails { Error } {
+    if message.id <= 0 ||
+       message.channel.trim().is_empty() ||
+       message.sender.trim().is_empty() ||
+       message.body.trim().is_empty() {
+        fail .InvalidMessage
+    }
+    sql.returning_one<Message>(
+        "INSERT INTO messages (id, channel, sender, body) VALUES (?, ?, ?, ?) RETURNING id, channel, sender, body",
+        [sql.int(message.id), sql.text(message.channel), sql.text(message.sender), sql.text(message.body)],
+    ) catch {
+        cause => fail Error.Database { cause },
+    }
+}
+
+pub fn list() -> Vec<Message> needs { sql.Db } fails { Error } {
+    sql.query_as<Message>(
+        "SELECT id, channel, sender, body FROM messages ORDER BY id",
+        [],
+    ) catch {
+        cause => fail Error.Database { cause },
+    }
+}

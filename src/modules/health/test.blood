@@ -1,7 +1,7 @@
 namespace bloodchat.health
 
 test "health endpoint returns JSON through the application router" {
-    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, Health.Live, bloodchat.App.Live, bloodchat.App.Http.App } {
+    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, Health.Live, bloodchat.messages.Messages.Live, bloodchat.App.Live, bloodchat.App.Http.App } {
         let response = http.call(.Get, "/health")
         assert response.status == 200u16
         assert response.content_type == "application/json"
@@ -12,7 +12,7 @@ test "health endpoint returns JSON through the application router" {
 }
 
 test "application router rejects unknown paths and methods" {
-    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, Health.Live, bloodchat.App.Live, bloodchat.App.Http.App } {
+    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory, Health.Live, bloodchat.messages.Messages.Live, bloodchat.App.Live, bloodchat.App.Http.App } {
         assert http.call(.Get, "/missing").status == 404u16
         assert http.call(.Post, "/health").status == 405u16
     }
